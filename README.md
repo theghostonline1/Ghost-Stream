@@ -74,6 +74,10 @@ It builds on a Mac (Apple silicon) against the
 its sysroot. The interface runs on [PS5 React](https://github.com/half144/ps5-react),
 which `scripts/get-ps5-react.sh` fetches and patches.
 
+Build with an SDK that knows your firmware: on any other, the engine and the app's
+helpers crash before `main`. 14.42 needs SDK commit `dfcd88c` or later (v0.50 stops
+at 14.22). The app build uses the same `PS5_PAYLOAD_SDK`.
+
     export PS5_PAYLOAD_SDK=~/ps5sdk/opt/ps5-payload-sdk
     make -C payload/engine
 

@@ -16,9 +16,9 @@
  * ... -> Stop -> Close -> RA "STOP" -> Terminate.
  *
  * The OpenVideo record is a tree of size-prefixed blocks. Its layout moves with
- * the firmware: on 13.40 to 13.60 the encoder block at 0xb8 is 8 bytes longer and
+ * the firmware: from 13.40 on the encoder block at 0xb8 is 8 bytes longer and
  * everything from 0x198 on moves by 8. Layout and field meanings were checked on
- * our 13.60 console; see docs/AVCAP2.md.
+ * our 13.60 console, and the longer block also on 14.42; see docs/AVCAP2.md.
  */
 #ifndef PS5S_AVCAP_H
 #define PS5S_AVCAP_H
@@ -235,7 +235,7 @@ static int avc_ra_acquire(int res) {
 /* Where fields from 0x198 on sit, relative to 13.00's record. */
 static int avc_record_shift(void) {
   uint32_t fw = kernel_get_fw_version() & 0xffff0000u;
-  return fw >= 0x13400000u && fw < 0x14000000u ? 8 : 0;
+  return fw >= 0x13400000u ? 8 : 0;
 }
 
 /* The picture the service captures (record 0x2a4), picked from the video out mode
