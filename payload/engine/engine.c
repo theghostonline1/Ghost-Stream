@@ -31,6 +31,7 @@
 #include <sys/cpuset.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -43,6 +44,7 @@
 #include "../ps5s_avcap.h"
 
 #define ENGINE_VERSION "1.0.0"
+#define PROCESS_NAME "ghoststream.elf"
 #define API_PORT 9962
 #define OBS_RING_BYTES (64u << 20)  /* 1 s of the top bitrate (400 Mbps) + slack */
 #define OBS_PORT 9963    /* MPEG-TS over HTTP: OBS Media Source http://<ps5>:9963/stream.ts */
@@ -1336,6 +1338,8 @@ static int bind_udp(void) {
 }
 
 int main(void) {
+  /* The name in process lists, which is otherwise the loader's "payload.elf" (19 characters at most). */
+  syscall(SYS_thr_set_name, -1, PROCESS_NAME);
   mkdir(DATA_DIR, 0777);
   g_log = fopen(LOG_PATH, "a");
   engine_t *e = &g_engine;
