@@ -6,7 +6,8 @@ import {useState} from 'react';
 import {View, Text, motion, AnimatePresence, transitions} from '@ps5-react/core';
 import {Icon, Segmented} from '../ui/kit.jsx';
 import {rise} from '../../ui.jsx';
-import {ABOUT, OPTIONS, ROWS, option} from '../../settings.js';
+import {ABOUT, OPTIONS, ROWS, lockedLive, option} from '../../settings.js';
+import {t} from '../../strings.js';
 import {COLOR, ROSE, VIOLET, px} from '../theme.js';
 
 const GIGABIT = 940;  // usable wired gigabit, Mbps
@@ -16,7 +17,7 @@ function Row({row, value, dim, onPick, onFocusRow}) {
   return (
     <View className="flex-row items-center h-[58px] px-[20px] gap-[14px] rounded-2xl bg-panel/70 border border-white/10">
       <Icon name={row.icon} size={20} color={COLOR.soft} />
-      <Text className="w-[120px] font-semi text-[16px] text-snow">{row.label}</Text>
+      <Text className="w-[120px] font-semi text-[16px] text-snow">{t(row.label)}</Text>
       <Segmented options={OPTIONS[row.key]} value={value} width={row.width} keyPrefix={`setting:${row.key}`}
         dim={dim} onPick={v => onPick(row.key, v)} onFocusAny={() => onFocusRow(row.key)} />
     </View>
@@ -30,7 +31,7 @@ function Meter({mbps}) {
   const bar = (fraction, label, note) => (
     <View className="gap-[6px]">
       <View className="flex-row justify-between">
-        <Text className="font-semi text-[13px] text-soft">{label}</Text>
+        <Text className="font-semi text-[13px] text-soft">{t(label)}</Text>
         <Text className="font-semi text-[13px] text-muted">{note}</Text>
       </View>
       <View className="h-[8px] rounded-full bg-white/10 overflow-hidden">
@@ -42,7 +43,7 @@ function Meter({mbps}) {
   return (
     <View className="gap-[14px]">
       {bar(share, 'Wired', `${Math.max(1, Math.round(share * 100))}%`)}
-      {bar(wifi, 'Wi-Fi', wifi >= 0.75 ? 'Tight' : `${Math.max(1, Math.round(wifi * 100))}%`)}
+      {bar(wifi, 'Wi-Fi', wifi >= 0.75 ? t('Tight') : `${Math.max(1, Math.round(wifi * 100))}%`)}
     </View>
   );
 }
@@ -63,11 +64,11 @@ function About({rowKey, settings}) {
               <Icon name={row.icon} size={28} color={COLOR.white} />
             </View>
             <View>
-              <Text className="font-semi text-[13px] text-muted">{about.title}</Text>
-              <Text className="font-display text-[28px] text-snow">{option(row.key, value).label}</Text>
+              <Text className="font-semi text-[13px] text-muted">{t(about.title)}</Text>
+              <Text className="font-display text-[28px] text-snow">{t(option(row.key, value).label)}</Text>
             </View>
           </View>
-          {about.text[value] ? <Text className="font-inter text-[16px] text-soft leading-[24px]">{about.text[value]}</Text> : null}
+          {about.text[value] ? <Text className="font-inter text-[16px] text-soft leading-[24px]">{t(about.text[value])}</Text> : null}
         </motion.View>
       </AnimatePresence>
       {picture ? (
@@ -87,7 +88,7 @@ export function SettingsScreen({engine, settings, onPick}) {
       <View className="w-[712px] gap-[10px] pt-[8px]">
         {ROWS.map(row => (
           <motion.View key={row.key} variants={rise}>
-            <Row row={row} value={settings[row.key]} dim={live} onPick={onPick} onFocusRow={setRowKey} />
+            <Row row={row} value={settings[row.key]} dim={live && lockedLive(row.key)} onPick={onPick} onFocusRow={setRowKey} />
           </motion.View>
         ))}
       </View>
@@ -97,7 +98,7 @@ export function SettingsScreen({engine, settings, onPick}) {
           <View className="flex-row items-center gap-[10px] w-[400px] px-[18px] h-[48px] rounded-2xl border-2"
             style={{borderColor: '#ff3b5c88', backgroundColor: '#ff3b5c1f'}}>
             <Icon name="lock" size={18} color="#ffb3c6" />
-            <Text className="font-semi text-[14px] text-snow">Stop the stream to change settings</Text>
+            <Text className="font-semi text-[14px] text-snow">{t('Stop the stream to change settings')}</Text>
           </View>
         ) : null}
       </motion.View>

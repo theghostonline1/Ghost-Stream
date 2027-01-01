@@ -35,6 +35,11 @@ export const OPTIONS = {
     {value: 'auto', seg: 'First to connect', label: 'First to connect'},
     {value: 'last', seg: 'Last used', label: 'Last used'},
   ],
+  language: [
+    {value: 'auto', seg: 'Automatic', label: 'Automatic'},
+    {value: 'en', seg: 'English', label: 'English'},
+    {value: 'pt', seg: 'Português', label: 'Português'},
+  ],
 };
 
 // The rows, in the order Settings shows them, grouped; segment width in logical px.
@@ -45,6 +50,7 @@ export const ROWS = [
   {key: 'bitrate', label: 'Bitrate', group: 'Picture', icon: 'gauge', width: 104},
   {key: 'capture', label: 'Source', group: 'Source', icon: 'signal', width: 140},
   {key: 'viewer', label: 'Viewer', group: 'Viewer', icon: 'laptop', width: 160},
+  {key: 'language', label: 'Language', group: 'App', icon: 'globe', width: 120},
 ];
 
 // What a choice does, where that isn't obvious from its name. Short, or nothing.
@@ -56,9 +62,13 @@ export const ABOUT = {
   capture: {title: 'Source', text: {any: 'The TV picture and the game audio, on the console\'s video encoder.',
     pattern: 'A moving test picture encoded on the CPU, no audio.'}},
   viewer: {title: 'Viewer', text: {auto: 'The first Mac to connect gets the stream.', last: 'The Mac used last time gets it back.'}},
+  language: {title: 'Language', text: {auto: 'The console\'s language, or English if the app isn\'t translated to it.'}},
 };
 
-export const DEFAULTS = {resolution: '2160p', fps: 60, codec: 'hevc', bitrate: 40, capture: 'any', viewer: 'auto'};
+export const DEFAULTS = {resolution: '2160p', fps: 60, codec: 'hevc', bitrate: 40, capture: 'any', viewer: 'auto', language: 'auto'};
+
+/** Whether a setting can't change while streaming: all but the app's own language. */
+export const lockedLive = key => key !== 'language';
 
 export function option(key, value) {
   return OPTIONS[key].find(o => o.value === value) || OPTIONS[key][0];

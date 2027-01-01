@@ -9,6 +9,7 @@ import {Icon, LiveDot, Spark} from '../ui/kit.jsx';
 import {useHalo} from '../ui/stage.jsx';
 import {FocusLight, rise} from '../../ui.jsx';
 import {option} from '../../settings.js';
+import {t} from '../../strings.js';
 import {COLOR, LIVE, ROSE, VIOLET, px} from '../theme.js';
 
 function title({phase, viewer, engineUp}) {
@@ -56,8 +57,8 @@ function Destination({box, icon, name, status, state}) {
         <Icon name={icon} size={26} color={lit ? '#ffd0dc' : on ? COLOR.snow : COLOR.muted} />
       </View>
       <View className="flex-1">
-        <Text className={on ? 'font-heavy text-[16px] text-snow' : 'font-heavy text-[16px] text-muted'}>{name}</Text>
-        <Text numberOfLines={1} className="font-mid text-[14px]" style={{color: lit ? '#ffb3c6' : on ? COLOR.soft : COLOR.muted}}>{status}</Text>
+        <Text className={on ? 'font-heavy text-[16px] text-snow' : 'font-heavy text-[16px] text-muted'}>{t(name)}</Text>
+        <Text numberOfLines={1} className="font-mid text-[14px]" style={{color: lit ? '#ffb3c6' : on ? COLOR.soft : COLOR.muted}}>{t(status)}</Text>
       </View>
     </View>
   );
@@ -87,12 +88,12 @@ function Route(engine) {
               : [{color: '#2a2450', offset: 0}, {color: '#1a1733', offset: 1}]}}}>
           <Icon name="ps5" size={54} color={COLOR.white} />
         </View>
-        <Text className="font-heavy text-[15px] text-snow mt-[10px]">This PS5</Text>
+        <Text className="font-heavy text-[15px] text-snow mt-[10px]">{t('This PS5')}</Text>
         <Text className="font-mid text-[13px] text-muted">{consoleIp || '—'}</Text>
       </View>
       <View className="absolute flex-row items-center justify-center gap-[14px]" style={{left: px(240), width: px(560), top: px(26)}}>
         {live ? <LiveDot size={14} /> : null}
-        <Text className="font-display text-[40px] text-snow tracking-[-0.5px]">{title(engine)}</Text>
+        <Text className="font-display text-[40px] text-snow tracking-[-0.5px]">{t(title(engine))}</Text>
       </View>
       <Destination box={DST[0]} icon="laptop" name="Mac viewer" state={states[0]}
         status={viewer ? (live ? 'Watching' : viewer.ip) : 'Not open'} />
@@ -120,7 +121,7 @@ function ActionTile({live, onPress}) {
             <View className="w-[22px] h-[22px] rounded-[5px]" style={{backgroundColor: LIVE}} />
           </View>
         : <Icon name="signal" size={52} color={COLOR.white} />}
-      <Text className="font-display text-[30px] text-white tracking-[-0.3px]">{live ? 'Stop streaming' : 'Start streaming'}</Text>
+      <Text className="font-display text-[30px] text-white tracking-[-0.3px]">{t(live ? 'Stop streaming' : 'Start streaming')}</Text>
       {focused ? <FocusLight color="#ffffff" radius={px(24)} /> : null}
     </View>
   );
@@ -143,7 +144,7 @@ function PictureTile({settings, stream, onPress}) {
           <View className="w-[7px] h-[7px] rounded-full bg-rose" />
           <Text className="font-display text-[30px] text-snow">{`${fps} fps`}</Text>
         </View>
-        <Text className="font-semi text-[16px] text-soft">{`${codec} · ${mbps} Mbps · ${screen ? 'game audio' : 'test pattern'}`}</Text>
+        <Text className="font-semi text-[16px] text-soft">{`${codec} · ${mbps} Mbps · ${t(screen ? 'game audio' : 'test pattern')}`}</Text>
       </View>
     </View>
   );
@@ -156,7 +157,7 @@ function Metric({value, unit, label}) {
         <Text className="font-display text-[28px] text-snow">{value}</Text>
         <Text className="font-semi text-[14px] text-muted mb-[5px]">{unit}</Text>
       </View>
-      <Text className="font-mid text-[13px] text-muted">{label}</Text>
+      <Text className="font-mid text-[13px] text-muted">{t(label)}</Text>
     </View>
   );
 }
@@ -182,7 +183,7 @@ function WatchTile({consoleIp}) {
         <Icon name={icon} size={22} color="#ffc2d1" />
       </View>
       <View className="flex-1">
-        <Text className="font-heavy text-[15px] text-snow">{name}</Text>
+        <Text className="font-heavy text-[15px] text-snow">{t(name)}</Text>
         <Text numberOfLines={1} className="font-mid text-[13px]" style={{color: '#ffd0dc'}}>{value}</Text>
       </View>
     </View>
@@ -190,7 +191,7 @@ function WatchTile({consoleIp}) {
   return (
     <View className="rounded-3xl bg-panel/75 border border-white/10 overflow-hidden flex-1 h-[184px] px-[26px] justify-center gap-[18px]">
       {row('laptop', 'Mac viewer', './ps5stream-view')}
-      {row('record', 'OBS media source', `http://${consoleIp || '<console-ip>'}:9963/stream.ts`)}
+      {row('record', 'OBS media source', `http://${consoleIp || t('<console-ip>')}:9963/stream.ts`)}
     </View>
   );
 }

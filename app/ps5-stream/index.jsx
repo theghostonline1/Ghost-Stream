@@ -17,7 +17,8 @@ import {SettingsScreen} from './src/screens/settings.jsx';
 import {StatsScreen} from './src/screens/stats.jsx';
 import {ConnectScreen} from './src/screens/connect.jsx';
 import {useStreamEngine} from './engine.js';
-import {loadSettings, saveSettings} from './settings.js';
+import {loadSettings, lockedLive, saveSettings} from './settings.js';
+import {setLanguage} from './strings.js';
 import {ROSE} from './src/theme.js';
 
 const SCREENS = {stream: StreamScreen, settings: SettingsScreen, stats: StatsScreen, connect: ConnectScreen};
@@ -87,7 +88,7 @@ function Main({engine, settings, onPick}) {
     <FocusScope onAction={onAction}>
       <View className="w-screen h-screen">
         <TopBar tab={tab} inTabs={inTabs} onSelect={setTab} onEnter={() => focusKey(tab === 'stream' ? 'action' : 'content')}
-          phase={engine.phase} liveSec={liveSec} />
+          phase={engine.phase} liveSec={liveSec} language={settings.language} />
         <FocusScope focusKey="content" onBack={() => focusKey(`tab:${tab}`)}>
           <View className="absolute left-[64px] right-[64px] top-[112px] bottom-[64px]">
             <AnimatePresence mode="wait">
@@ -109,13 +110,14 @@ function Main({engine, settings, onPick}) {
 function App() {
   const [phase, setPhase] = useState('splash');
   const [settings, setSettings] = useState(loadSettings);
+  setLanguage(settings.language);  // before the screens below render their text
   const engine = useStreamEngine(settings);
   const done = useCallback(() => setPhase('main'), []);
   useEffect(() => { light('stream', false); }, []);
 
   // Returns why the value can't change (for a toast), or null once it is saved.
   const onPick = (k, value) => {
-    if (engine.phase === 'live' || engine.phase === 'starting') return 'Stop the stream first';
+    if (lockedLive(k) && (engine.phase === 'live' || engine.phase === 'starting')) return 'Stop the stream first';
     if (settings[k] === value) return null;
     const updated = {...settings, [k]: value};
     setSettings(updated);

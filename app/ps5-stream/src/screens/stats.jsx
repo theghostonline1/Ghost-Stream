@@ -6,6 +6,7 @@
 import {View, Text, motion} from '@ps5-react/core';
 import {Icon, Spark} from '../ui/kit.jsx';
 import {rise} from '../../ui.jsx';
+import {t} from '../../strings.js';
 import {COLOR, ROSE, VIOLET, px} from '../theme.js';
 
 const DECODE = '#5ad1ff';
@@ -15,7 +16,7 @@ function Hero({icon, label, value, unit, values, max, focusKey}) {
     <View className="rounded-3xl bg-panel/75 border border-white/10 overflow-hidden w-[365px] h-[196px] p-[24px] justify-between">
       <View className="flex-row items-center gap-[10px]">
         <Icon name={icon} size={20} color="#ffc2d1" />
-        <Text className="font-semi text-[15px] text-soft">{label}</Text>
+        <Text className="font-semi text-[15px] text-soft">{t(label)}</Text>
       </View>
       <View className="flex-row items-end gap-[8px]">
         {value == null
@@ -38,7 +39,7 @@ function Legend({color, label, ms}) {
   return (
     <View className="flex-row items-center gap-[10px]">
       <View className="w-[12px] h-[12px] rounded-[4px]" style={{backgroundColor: color}} />
-      <Text className="font-semi text-[14px] text-soft">{label}</Text>
+      <Text className="font-semi text-[14px] text-soft">{t(label)}</Text>
       <Text className="font-heavy text-[14px] text-snow">{ms == null ? '–' : `${ms.toFixed(1)} ms`}</Text>
     </View>
   );
@@ -52,7 +53,7 @@ function Pipeline({stats}) {
   return (
     <View className="rounded-3xl bg-panel/75 border border-white/10 overflow-hidden h-[150px] px-[28px] py-[22px] justify-between">
       <View className="flex-row items-center justify-between">
-        <Text className="font-semi text-[15px] text-soft">Latency</Text>
+        <Text className="font-semi text-[15px] text-soft">{t('Latency')}</Text>
         <Text className="font-heavy text-[15px] text-snow">{total ? `${Math.round(total)} ms` : '—'}</Text>
       </View>
       <View className="h-[14px] flex-row rounded-full overflow-hidden bg-white/10">
@@ -75,7 +76,7 @@ function Counter({label, value}) {
       {value == null
         ? <View className="w-[26px] h-[5px] rounded-full bg-white/30 my-[14px]" />
         : <Text className="font-display text-[26px] text-snow">{value}</Text>}
-      <Text className="font-mid text-[13px] text-muted">{label}</Text>
+      <Text className="font-mid text-[13px] text-muted">{t(label)}</Text>
     </View>
   );
 }

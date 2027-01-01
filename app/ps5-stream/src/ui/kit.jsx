@@ -8,6 +8,7 @@ import {View, Text, Image, Svg, Path, Circle, FocusScope, motion, AnimatePresenc
   useIsFocused} from '@ps5-react/core';
 import {ICONS} from '../../icons.js';
 import {FocusLight} from '../../ui.jsx';
+import {t} from '../../strings.js';
 import {COLOR, ROSE, VIOLET, LIVE, px} from '../theme.js';
 
 const ALIAS = {chevronRight: 'chevron', link: 'globe'};
@@ -80,7 +81,7 @@ export function Segmented({options, value, onPick, width = 104, keyPrefix = 'seg
           <View key={String(option.value)} focusKey={`${keyPrefix}:${option.value}`}
             onPress={() => onPick(option.value)} onFocus={onFocusAny} style={{width: px(width)}}
             className="h-9 items-center justify-center rounded-full border-2 border-transparent focused:border-snow">
-            <SegmentLabel text={option.seg || option.label} selected={option.value === value} />
+            <SegmentLabel text={t(option.seg || option.label)} selected={option.value === value} />
           </View>
         ))}
       </View>
@@ -176,7 +177,7 @@ export function Toast({toast}) {
           initial={{opacity: 0, y: 24}} animate={{opacity: 1, y: 0}}
           exit={{opacity: 0, y: 12, transition: transitions.exit}} transition={transitions.pop}>
           <View className="absolute left-0 top-0 bottom-0 w-[4px]" style={{backgroundColor: toast.error ? LIVE : ROSE}} />
-          <Text numberOfLines={2} className="font-semi text-[15px] text-snow">{toast.message}</Text>
+          <Text numberOfLines={2} className="font-semi text-[15px] text-snow">{t(toast.message)}</Text>
         </motion.View>
       ) : null}
     </AnimatePresence>

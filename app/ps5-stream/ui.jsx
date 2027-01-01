@@ -9,6 +9,7 @@ import btnCircle from './assets/btn-circle.png';
 import btnTriangle from './assets/btn-triangle.png';
 import btnSquare from './assets/btn-square.png';
 import {BUTTON} from './art.js';
+import {t} from './strings.js';
 
 export const rise = {
   hidden: {opacity: 0, y: 12},
@@ -44,7 +45,7 @@ export function Hints({items}) {
       {items.filter(Boolean).map(([name, label]) => (
         <View key={name} className="flex-row items-center gap-2">
           {GLYPHS[name]}
-          <Text className="font-inter text-[14px] text-soft">{label}</Text>
+          <Text className="font-inter text-[14px] text-soft">{t(label)}</Text>
         </View>
       ))}
     </View>
